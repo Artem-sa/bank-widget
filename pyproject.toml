@@ -23,12 +23,17 @@ lint = [
 
 [tool.black]
 line-length = 88
-target-version = ['py310']   # укажите вашу версию Python
+target-version = ['py310']
 exclude = '''
 /(
     \.git
   | \.mypy_cache
+  | \.pytest_cache
   | \.venv
+  | venv
+  | __pycache__
+  | build
+  | dist
 )/
 '''
 
@@ -36,7 +41,9 @@ exclude = '''
 profile = "black"
 line_length = 88
 known_first_party = ["src"]   # чтобы isort правильно группировал импорты из src
+skip = [".venv", "venv", "__pycache__", ".git", "build", "dist"]
 
 [tool.mypy]
 strict = true
 ignore_missing_imports = true
+exclude = '(^|/)(\.venv|venv|__pycache__|\.git|build|dist|\.mypy_cache|\.pytest_cache)/'
