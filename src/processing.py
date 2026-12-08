@@ -1,6 +1,7 @@
-from typing import Any, Optional
+"""Функции обработки списка банковских операций."""
 
-# Псевдоним для удобства: операция — это словарь с произвольными значениями
+from typing import Any
+
 Operation = dict[str, Any]
 
 
@@ -8,44 +9,36 @@ def filter_by_state(
     operations: list[Operation],
     state: str = "EXECUTED",
 ) -> list[Operation]:
-    """
-    Фильтрует список банковских операций по значению ключа ``state``.
+    """Фильтрует операции по значению ключа ``state``.
 
-    :param operations: список словарей с данными об операциях.
-    :param state: значение ключа ``state``, по которому нужно отфильтровать.
-                  По умолчанию — ``"EXECUTED"``.
-    :return: новый список словарей, у которых ``state`` совпадает с заданным.
+    Args:
+        operations: Список словарей с данными об операциях.
+        state: Значение ключа ``state`` для фильтрации.
+            По умолчанию — ``"EXECUTED"``.
 
-    Пример:
-        >>> ops = [
-        ...     {"id": 1, "state": "EXECUTED"},
-        ...     {"id": 2, "state": "CANCELED"},
-        ... ]
-        >>> filter_by_state(ops)
-        [{'id': 1, 'state': 'EXECUTED'}]
+    Returns:
+        Новый список операций, у которых ``state`` совпадает с заданным.
+        Исходный список не изменяется.
     """
-    return [op for op in operations if op.get("state") == state]
+    return [operation for operation in operations if operation.get("state") == state]
 
 
 def sort_by_date(
     operations: list[Operation],
     reverse: bool = True,
 ) -> list[Operation]:
-    """
-    Сортирует список банковских операций по ключу ``date``.
+    """Сортирует операции по ключу ``date``.
 
-    :param operations: список словарей с данными об операциях.
-    :param reverse: порядок сортировки.
-                    ``True`` — по убыванию (по умолчанию),
-                    ``False`` — по возрастанию.
-    :return: новый отсортированный список (исходный не изменяется).
+    Args:
+        operations: Список словарей с данными об операциях.
+        reverse: Порядок сортировки. ``True`` — по убыванию (по умолчанию),
+            ``False`` — по возрастанию.
 
-    Пример:
-        >>> ops = [
-        ...     {"id": 1, "date": "2024-03-11T02:26:18"},
-        ...     {"id": 2, "date": "2024-01-01T10:00:00"},
-        ... ]
-        >>> [op["id"] for op in sort_by_date(ops)]
-        [1, 2]
+    Returns:
+        Новый список, отсортированный по дате. Исходный список не изменяется.
     """
-    return sorted(operations, key=lambda op: op.get("date", ""), reverse=reverse)
+    return sorted(
+        operations,
+        key=lambda operation: operation.get("date", ""),
+        reverse=reverse,
+    )
